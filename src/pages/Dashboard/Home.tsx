@@ -10,9 +10,21 @@ export default function Home() {
   return (
     <>
       <PageMeta
-        title="React.js Ecommerce Dashboard | TailAdmin - React.js Admin Dashboard Template"
-        description="This is React.js Ecommerce Dashboard page for TailAdmin - React.js Tailwind CSS Admin Dashboard Template"
+        title="APC Executive Dashboard"
+        description="APC Executive Dashboard using static inventory, contract, shipment, and finance data."
       />
+      <div className="mb-6">
+        <p className="text-sm font-medium uppercase tracking-wide text-[#A35139]">
+          PT Apabila Prima Coal
+        </p>
+        <h1 className="mt-2 text-2xl font-semibold text-[#1B2632] dark:text-white">
+          APC Executive Dashboard
+        </h1>
+        <p className="mt-2 text-sm text-[#2C3B4D] dark:text-[#C9C1B1]">
+          Executive coal trading overview with static operational and financial
+          data.
+        </p>
+      </div>
       <div className="grid grid-cols-12 gap-4 md:gap-6">
         <div className="col-span-12 space-y-6 xl:col-span-7">
           <EcommerceMetrics />

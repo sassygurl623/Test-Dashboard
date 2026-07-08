@@ -18,6 +18,7 @@ import Blank from "./pages/Blank";
 import AppLayout from "./layout/AppLayout";
 import { ScrollToTop } from "./components/common/ScrollToTop";
 import Home from "./pages/Dashboard/Home";
+import CoalSection from "./pages/CoalSection";
 
 export default function App() {
   return (
@@ -28,6 +29,26 @@ export default function App() {
           {/* Dashboard Layout */}
           <Route element={<AppLayout />}>
             <Route index path="/" element={<Home />} />
+            <Route
+              path="/inventory"
+              element={<CoalSection section="inventory" />}
+            />
+            <Route
+              path="/sales-contract"
+              element={<CoalSection section="sales" />}
+            />
+            <Route
+              path="/shipment"
+              element={<CoalSection section="shipment" />}
+            />
+            <Route
+              path="/finance"
+              element={<CoalSection section="finance" />}
+            />
+            <Route
+              path="/reports"
+              element={<CoalSection section="reports" />}
+            />
 
             {/* Others Page */}
             <Route path="/profile" element={<UserProfiles />} />

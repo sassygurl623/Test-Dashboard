@@ -4,12 +4,15 @@ import { Dropdown } from "../ui/dropdown/Dropdown";
 import { DropdownItem } from "../ui/dropdown/DropdownItem";
 import { MoreDotIcon } from "../../icons";
 import { useState } from "react";
+import { useTheme } from "../../context/ThemeContext";
 
 export default function MonthlySalesChart() {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
   const options: ApexOptions = {
-    colors: ["#465fff"],
+    colors: ["#FFB162"],
     chart: {
-      fontFamily: "Outfit, sans-serif",
+      fontFamily: "Segoe UI, Arial, sans-serif",
       type: "bar",
       height: 180,
       toolbar: {
@@ -53,19 +56,33 @@ export default function MonthlySalesChart() {
       axisTicks: {
         show: false,
       },
+      labels: {
+        style: {
+          colors: Array(12).fill(isDark ? "#C9C1B1" : "#2C3B4D"),
+        },
+      },
     },
     legend: {
       show: true,
       position: "top",
       horizontalAlign: "left",
-      fontFamily: "Outfit",
+      fontFamily: "Segoe UI",
+      labels: {
+        colors: isDark ? "#EEE9DF" : "#1B2632",
+      },
     },
     yaxis: {
       title: {
         text: undefined,
       },
+      labels: {
+        style: {
+          colors: [isDark ? "#C9C1B1" : "#2C3B4D"],
+        },
+      },
     },
     grid: {
+      borderColor: isDark ? "rgba(238, 233, 223, 0.12)" : "#E4E7EC",
       yaxis: {
         lines: {
           show: true,
@@ -77,6 +94,7 @@ export default function MonthlySalesChart() {
     },
 
     tooltip: {
+      theme: isDark ? "dark" : "light",
       x: {
         show: false,
       },
@@ -87,8 +105,8 @@ export default function MonthlySalesChart() {
   };
   const series = [
     {
-      name: "Sales",
-      data: [168, 385, 201, 298, 187, 195, 291, 110, 215, 390, 280, 112],
+      name: "Shipment Volume (k MT)",
+      data: [42, 58, 51, 64, 47, 55, 73, 49, 68, 81, 76, 62],
     },
   ];
   const [isOpen, setIsOpen] = useState(false);
@@ -101,14 +119,14 @@ export default function MonthlySalesChart() {
     setIsOpen(false);
   }
   return (
-    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white px-5 pt-5 dark:border-gray-800 dark:bg-white/[0.03] sm:px-6 sm:pt-6">
+    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white px-5 pt-5 dark:border-white/[0.12] dark:bg-[#2C3B4D] sm:px-6 sm:pt-6">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-gray-800 dark:text-white/90">
-          Monthly Sales
+        <h3 className="text-lg font-semibold text-gray-800 dark:text-[#EEE9DF]">
+          Monthly Shipment Volume
         </h3>
         <div className="relative inline-block">
           <button className="dropdown-toggle" onClick={toggleDropdown}>
-            <MoreDotIcon className="text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 size-6" />
+            <MoreDotIcon className="text-gray-400 hover:text-gray-700 dark:text-[#C9C1B1] dark:hover:text-[#EEE9DF] size-6" />
           </button>
           <Dropdown
             isOpen={isOpen}
@@ -117,13 +135,13 @@ export default function MonthlySalesChart() {
           >
             <DropdownItem
               onItemClick={closeDropdown}
-              className="flex w-full font-normal text-left text-gray-500 rounded-lg hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-300"
+              className="flex w-full font-normal text-left text-gray-500 rounded-lg hover:bg-gray-100 hover:text-gray-700 dark:text-[#C9C1B1] dark:hover:bg-white/5 dark:hover:text-[#EEE9DF]"
             >
               View More
             </DropdownItem>
             <DropdownItem
               onItemClick={closeDropdown}
-              className="flex w-full font-normal text-left text-gray-500 rounded-lg hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-300"
+              className="flex w-full font-normal text-left text-gray-500 rounded-lg hover:bg-gray-100 hover:text-gray-700 dark:text-[#C9C1B1] dark:hover:bg-white/5 dark:hover:text-[#EEE9DF]"
             >
               Delete
             </DropdownItem>

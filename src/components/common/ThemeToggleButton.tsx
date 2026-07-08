@@ -6,7 +6,9 @@ export const ThemeToggleButton: React.FC = () => {
   return (
     <button
       onClick={toggleTheme}
-      className="relative flex items-center justify-center text-gray-500 transition-colors bg-white border border-gray-200 rounded-full hover:text-dark-900 h-11 w-11 hover:bg-gray-100 hover:text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+      aria-label="Toggle theme"
+      title="Toggle theme"
+      className="relative flex items-center justify-center text-[#1B2632] transition-colors bg-white border border-[#C9C1B1] rounded-full h-11 w-11 hover:bg-[#EEE9DF] dark:border-white/[0.12] dark:bg-[#2C3B4D] dark:text-[#FFB162] dark:hover:bg-[#111A24]"
     >
       <svg
         className="hidden dark:block"

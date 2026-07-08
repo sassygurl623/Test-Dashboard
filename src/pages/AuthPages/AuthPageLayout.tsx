@@ -18,15 +18,18 @@ export default function AuthLayout({
             <GridShape />
             <div className="flex flex-col items-center max-w-xs">
               <Link to="/" className="block mb-4">
-                <img
-                  width={231}
-                  height={48}
-                  src="/images/logo/auth-logo.svg"
-                  alt="Logo"
-                />
+                <span className="flex items-center justify-center gap-3">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFB162] text-sm font-bold text-[#1B2632]">
+                    APC
+                  </span>
+                  <span className="text-2xl font-semibold text-white">
+                    APC Executive Dashboard
+                  </span>
+                </span>
               </Link>
               <p className="text-center text-gray-400 dark:text-white/60">
-                Free and Open-Source Tailwind CSS Admin Dashboard Template
+                PT Apabila Prima Coal executive workspace for contracts,
+                inventory, shipments, finance, and reports.
               </p>
             </div>
           </div>

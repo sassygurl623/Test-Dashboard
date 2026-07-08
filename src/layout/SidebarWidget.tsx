@@ -1,23 +1,23 @@
+import { Link } from "react-router";
+
 export default function SidebarWidget() {
   return (
     <div
       className={`
-        mx-auto mb-10 w-full max-w-60 rounded-2xl bg-gray-50 px-4 py-5 text-center dark:bg-white/[0.03]`}
+        mx-auto mb-10 w-full max-w-60 rounded-2xl bg-[#C9C1B1] px-4 py-5 text-center dark:bg-[#2C3B4D]`}
     >
-      <h3 className="mb-2 font-semibold text-gray-900 dark:text-white">
-        #1 Tailwind CSS Dashboard
+      <h3 className="mb-2 font-semibold text-[#1B2632] dark:text-white">
+        APC Desk
       </h3>
-      <p className="mb-4 text-gray-500 text-theme-sm dark:text-gray-400">
-        Leading Tailwind CSS Admin Template with 400+ UI Component and Pages.
+      <p className="mb-4 text-[#2C3B4D] text-theme-sm dark:text-[#C9C1B1]">
+        Static view of stockpiles, contracts, shipments, and margin snapshots.
       </p>
-      <a
-        href="https://tailadmin.com/pricing"
-        target="_blank"
-        rel="nofollow"
-        className="flex items-center justify-center p-3 font-medium text-white rounded-lg bg-brand-500 text-theme-sm hover:bg-brand-600"
+      <Link
+        to="/reports"
+        className="flex items-center justify-center p-3 font-medium text-[#1B2632] rounded-lg bg-[#FFB162] text-theme-sm hover:bg-[#e89b50]"
       >
-        Purchase Plan
-      </a>
+        View Reports
+      </Link>
     </div>
   );
 }

@@ -3,9 +3,9 @@ import { ApexOptions } from "apexcharts";
 
 export default function BarChartOne() {
   const options: ApexOptions = {
-    colors: ["#465fff"],
+    colors: ["#FFB162"],
     chart: {
-      fontFamily: "Outfit, sans-serif",
+      fontFamily: "Segoe UI, Arial, sans-serif",
       type: "bar",
       height: 180,
       toolbar: {
@@ -54,7 +54,7 @@ export default function BarChartOne() {
       show: true,
       position: "top",
       horizontalAlign: "left",
-      fontFamily: "Outfit",
+      fontFamily: "Segoe UI",
     },
     yaxis: {
       title: {

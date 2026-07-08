@@ -4,9 +4,12 @@ import { ApexOptions } from "apexcharts";
 import flatpickr from "flatpickr";
 import ChartTab from "../common/ChartTab";
 import { CalenderIcon } from "../../icons";
+import { useTheme } from "../../context/ThemeContext";
 
 export default function StatisticsChart() {
   const datePickerRef = useRef<HTMLInputElement>(null);
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   useEffect(() => {
     if (!datePickerRef.current) return;
@@ -41,9 +44,9 @@ export default function StatisticsChart() {
       position: "top",
       horizontalAlign: "left",
     },
-    colors: ["#465FFF", "#9CB9FF"], // Define line colors
+    colors: ["#FFB162", isDark ? "#C9C1B1" : "#2C3B4D"], // Define line colors
     chart: {
-      fontFamily: "Outfit, sans-serif",
+      fontFamily: "Segoe UI, Arial, sans-serif",
       height: 310,
       type: "line", // Set the chart type to 'line'
       toolbar: {
@@ -64,13 +67,14 @@ export default function StatisticsChart() {
     },
     markers: {
       size: 0, // Size of the marker points
-      strokeColors: "#fff", // Marker border color
+      strokeColors: isDark ? "#2C3B4D" : "#fff", // Marker border color
       strokeWidth: 2,
       hover: {
         size: 6, // Marker size on hover
       },
     },
     grid: {
+      borderColor: isDark ? "rgba(238, 233, 223, 0.12)" : "#E4E7EC",
       xaxis: {
         lines: {
           show: false, // Hide grid lines on x-axis
@@ -87,6 +91,7 @@ export default function StatisticsChart() {
     },
     tooltip: {
       enabled: true, // Enable tooltip
+      theme: isDark ? "dark" : "light",
       x: {
         format: "dd MMM yyyy", // Format for x-axis tooltip
       },
@@ -113,6 +118,11 @@ export default function StatisticsChart() {
       axisTicks: {
         show: false, // Hide x-axis ticks
       },
+      labels: {
+        style: {
+          colors: Array(12).fill(isDark ? "#C9C1B1" : "#2C3B4D"),
+        },
+      },
       tooltip: {
         enabled: false, // Disable tooltip for x-axis points
       },
@@ -121,7 +131,7 @@ export default function StatisticsChart() {
       labels: {
         style: {
           fontSize: "12px", // Adjust font size for y-axis labels
-          colors: ["#6B7280"], // Color of the labels
+          colors: [isDark ? "#C9C1B1" : "#2C3B4D"], // Color of the labels
         },
       },
       title: {
@@ -135,32 +145,32 @@ export default function StatisticsChart() {
 
   const series = [
     {
-      name: "Sales",
-      data: [180, 190, 170, 160, 175, 165, 170, 205, 230, 210, 240, 235],
+      name: "Contracted Volume",
+      data: [118, 124, 116, 132, 145, 138, 151, 164, 172, 168, 181, 176],
     },
     {
-      name: "Revenue",
-      data: [40, 30, 50, 40, 55, 40, 70, 100, 110, 120, 150, 140],
+      name: "Gross Margin",
+      data: [14, 12, 15, 13, 16, 15, 17, 19, 18, 21, 20, 22],
     },
   ];
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white px-5 pb-5 pt-5 dark:border-gray-800 dark:bg-white/[0.03] sm:px-6 sm:pt-6">
+    <div className="rounded-2xl border border-gray-200 bg-white px-5 pb-5 pt-5 dark:border-white/[0.12] dark:bg-[#2C3B4D] sm:px-6 sm:pt-6">
       <div className="flex flex-col gap-5 mb-6 sm:flex-row sm:justify-between">
         <div className="w-full">
-          <h3 className="text-lg font-semibold text-gray-800 dark:text-white/90">
-            Statistics
+          <h3 className="text-lg font-semibold text-gray-800 dark:text-[#EEE9DF]">
+            Trading Performance
           </h3>
-          <p className="mt-1 text-gray-500 text-theme-sm dark:text-gray-400">
-            Target you've set for each month
+          <p className="mt-1 text-gray-500 text-theme-sm dark:text-[#C9C1B1]">
+            Static contracted volume and margin trend
           </p>
         </div>
         <div className="flex items-center gap-3 sm:justify-end">
           <ChartTab />
           <div className="relative inline-flex items-center">
-            <CalenderIcon className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 lg:left-3 lg:top-1/2 lg:translate-x-0 lg:-translate-y-1/2 size-5 text-gray-500 dark:text-gray-400 pointer-events-none z-10" />
+            <CalenderIcon className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 lg:left-3 lg:top-1/2 lg:translate-x-0 lg:-translate-y-1/2 size-5 text-gray-500 dark:text-[#C9C1B1] pointer-events-none z-10" />
             <input
               ref={datePickerRef}
-              className="h-10 w-10 lg:w-40 lg:h-auto  lg:pl-10 lg:pr-3 lg:py-2 rounded-lg border border-gray-200 bg-white text-sm font-medium text-transparent lg:text-gray-700 outline-none dark:border-gray-700 dark:bg-gray-800 dark:lg:text-gray-300 cursor-pointer"
+              className="h-10 w-10 lg:w-40 lg:h-auto  lg:pl-10 lg:pr-3 lg:py-2 rounded-lg border border-gray-200 bg-white text-sm font-medium text-transparent lg:text-gray-700 outline-none dark:border-white/[0.12] dark:bg-[#1B2632] dark:lg:text-[#EEE9DF] cursor-pointer"
               placeholder="Select date range"
             />
           </div>
