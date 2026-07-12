@@ -6,14 +6,10 @@ import {
   ChevronDownIcon,
   GridIcon,
   HorizontaLDots,
-  ListIcon,
   DollarLineIcon,
-  PaperPlaneIcon,
-  PieChartIcon,
   TableIcon,
 } from "../icons";
 import { useSidebar } from "../context/SidebarContext";
-import SidebarWidget from "./SidebarWidget";
 
 type NavItem = {
   name: string;
@@ -29,29 +25,14 @@ const navItems: NavItem[] = [
     path: "/",
   },
   {
-    name: "Inventory",
+    name: "Trading Operations",
     icon: <TableIcon />,
-    path: "/inventory",
-  },
-  {
-    name: "Sales Contract",
-    icon: <ListIcon />,
-    path: "/sales-contract",
-  },
-  {
-    name: "Shipment",
-    icon: <PaperPlaneIcon />,
-    path: "/shipment",
+    path: "/trading-operations",
   },
   {
     name: "Finance",
     icon: <DollarLineIcon />,
     path: "/finance",
-  },
-  {
-    name: "Reports",
-    icon: <PieChartIcon />,
-    path: "/reports",
   },
 ];
 
@@ -311,7 +292,6 @@ const AppSidebar: React.FC = () => {
             </div>
           </div>
         </nav>
-        {isExpanded || isHovered || isMobileOpen ? <SidebarWidget /> : null}
       </div>
     </aside>
   );

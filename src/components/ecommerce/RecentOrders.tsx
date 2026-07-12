@@ -25,7 +25,7 @@ const tableData: Activity[] = [
     specification: "GAR 5,000",
     value: "32,000 MT",
     status: "Loaded",
-    image: "/images/product/product-01.jpg",
+    image: "images/product/product-01.jpg",
   },
   {
     id: 2,
@@ -34,7 +34,7 @@ const tableData: Activity[] = [
     specification: "GAR 5,000",
     value: "$4.1M",
     status: "Pending",
-    image: "/images/product/product-02.jpg",
+    image: "images/product/product-02.jpg",
   },
   {
     id: 3,
@@ -43,7 +43,7 @@ const tableData: Activity[] = [
     specification: "GAR 5,800",
     value: "58,000 MT",
     status: "Loaded",
-    image: "/images/product/product-03.jpg",
+    image: "images/product/product-03.jpg",
   },
   {
     id: 4,
@@ -52,7 +52,7 @@ const tableData: Activity[] = [
     specification: "GAR 4,200",
     value: "$2.7M",
     status: "Delayed",
-    image: "/images/product/product-04.jpg",
+    image: "images/product/product-04.jpg",
   },
   {
     id: 5,
@@ -61,7 +61,7 @@ const tableData: Activity[] = [
     specification: "GAR 4,200",
     value: "78,500 MT",
     status: "Pending",
-    image: "/images/product/product-05.jpg",
+    image: "images/product/product-05.jpg",
   },
 ];
 

@@ -1,187 +1,199 @@
-import { useEffect, useRef } from "react";
 import Chart from "react-apexcharts";
 import { ApexOptions } from "apexcharts";
-import flatpickr from "flatpickr";
-import ChartTab from "../common/ChartTab";
-import { CalenderIcon } from "../../icons";
 import { useTheme } from "../../context/ThemeContext";
 
 export default function StatisticsChart() {
-  const datePickerRef = useRef<HTMLInputElement>(null);
   const { theme } = useTheme();
   const isDark = theme === "dark";
 
-  useEffect(() => {
-    if (!datePickerRef.current) return;
+  const months = [
+    "Jun 2024",
+    "Jul 2024",
+    "Aug 2024",
+    "Sep 2024",
+    "Oct 2024",
+    "Nov 2024",
+    "Dec 2024",
+    "Jan 2025",
+    "Feb 2025",
+    "Mar 2025",
+    "Apr 2025",
+    "May 2025",
+  ];
 
-    const today = new Date();
-    const sevenDaysAgo = new Date();
-    sevenDaysAgo.setDate(today.getDate() - 6);
-
-    const fp = flatpickr(datePickerRef.current, {
-      mode: "range",
-      static: true,
-      monthSelectorType: "static",
-      dateFormat: "M d",
-      defaultDate: [sevenDaysAgo, today],
-      clickOpens: true,
-      prevArrow:
-        '<svg class="stroke-current" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 15L7.5 10L12.5 5" stroke="" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      nextArrow:
-        '<svg class="stroke-current" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 15L12.5 10L7.5 5" stroke="" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    });
-
-    return () => {
-      if (!Array.isArray(fp)) {
-        fp.destroy();
-      }
-    };
-  }, []);
-
-  const options: ApexOptions = {
+  const baseOptions: ApexOptions = {
     legend: {
-      show: false, // Hide legend
-      position: "top",
-      horizontalAlign: "left",
+      show: false,
     },
-    colors: ["#FFB162", isDark ? "#C9C1B1" : "#2C3B4D"], // Define line colors
     chart: {
       fontFamily: "Segoe UI, Arial, sans-serif",
-      height: 310,
-      type: "line", // Set the chart type to 'line'
+      height: 300,
       toolbar: {
-        show: false, // Hide chart toolbar
-      },
-    },
-    stroke: {
-      curve: "straight", // Define the line style (straight, smooth, or step)
-      width: [2, 2], // Line width for each dataset
-    },
-
-    fill: {
-      type: "gradient",
-      gradient: {
-        opacityFrom: 0.55,
-        opacityTo: 0,
-      },
-    },
-    markers: {
-      size: 0, // Size of the marker points
-      strokeColors: isDark ? "#2C3B4D" : "#fff", // Marker border color
-      strokeWidth: 2,
-      hover: {
-        size: 6, // Marker size on hover
+        show: false,
       },
     },
     grid: {
       borderColor: isDark ? "rgba(238, 233, 223, 0.12)" : "#E4E7EC",
       xaxis: {
         lines: {
-          show: false, // Hide grid lines on x-axis
+          show: false,
         },
       },
       yaxis: {
         lines: {
-          show: true, // Show grid lines on y-axis
+          show: true,
         },
       },
     },
     dataLabels: {
-      enabled: false, // Disable data labels
+      enabled: false,
     },
     tooltip: {
-      enabled: true, // Enable tooltip
+      enabled: true,
       theme: isDark ? "dark" : "light",
-      x: {
-        format: "dd MMM yyyy", // Format for x-axis tooltip
-      },
     },
     xaxis: {
-      type: "category", // Category-based x-axis
-      categories: [
-        "Jan",
-        "Feb",
-        "Mar",
-        "Apr",
-        "May",
-        "Jun",
-        "Jul",
-        "Aug",
-        "Sep",
-        "Oct",
-        "Nov",
-        "Dec",
-      ],
+      type: "category",
+      categories: months,
       axisBorder: {
-        show: false, // Hide x-axis border
+        show: false,
       },
       axisTicks: {
-        show: false, // Hide x-axis ticks
+        show: false,
       },
       labels: {
+        rotate: 0,
+        trim: false,
         style: {
           colors: Array(12).fill(isDark ? "#C9C1B1" : "#2C3B4D"),
+          fontSize: "12px",
         },
       },
       tooltip: {
-        enabled: false, // Disable tooltip for x-axis points
-      },
-    },
-    yaxis: {
-      labels: {
-        style: {
-          fontSize: "12px", // Adjust font size for y-axis labels
-          colors: [isDark ? "#C9C1B1" : "#2C3B4D"], // Color of the labels
-        },
-      },
-      title: {
-        text: "", // Remove y-axis title
-        style: {
-          fontSize: "0px",
-        },
+        enabled: false,
       },
     },
   };
 
-  const series = [
+  const shipmentOptions: ApexOptions = {
+    ...baseOptions,
+    colors: ["#FFB162"],
+    plotOptions: {
+      bar: {
+        borderRadius: 6,
+        columnWidth: "44%",
+      },
+    },
+    yaxis: {
+      labels: {
+        formatter: (value) => `${Math.round(value / 1000)}K`,
+        style: {
+          colors: [isDark ? "#C9C1B1" : "#2C3B4D"],
+          fontSize: "12px",
+        },
+      },
+    },
+    tooltip: {
+      ...baseOptions.tooltip,
+      y: {
+        formatter: (value) => `${value.toLocaleString()} MT`,
+      },
+    },
+  };
+
+  const salesOptions: ApexOptions = {
+    ...baseOptions,
+    colors: ["#FFB162"],
+    stroke: {
+      curve: "smooth",
+      width: 3,
+    },
+    fill: {
+      type: "gradient",
+      gradient: {
+        opacityFrom: 0.42,
+        opacityTo: 0,
+      },
+    },
+    markers: {
+      size: 4,
+      colors: ["#FFB162"],
+      strokeColors: isDark ? "#2C3B4D" : "#fff",
+      strokeWidth: 2,
+      hover: {
+        size: 6,
+      },
+    },
+    yaxis: {
+      labels: {
+        formatter: (value) => `${value.toFixed(0)}B`,
+        style: {
+          colors: [isDark ? "#C9C1B1" : "#2C3B4D"],
+          fontSize: "12px",
+        },
+      },
+    },
+    tooltip: {
+      ...baseOptions.tooltip,
+      y: {
+        formatter: (value) => `Rp ${value.toFixed(1)}B`,
+      },
+    },
+  };
+
+  const chartCards = [
     {
-      name: "Contracted Volume",
-      data: [118, 124, 116, 132, 145, 138, 151, 164, 172, 168, 181, 176],
+      title: "Monthly Shipment Volume (MT)",
+      options: shipmentOptions,
+      series: [
+        {
+          name: "Shipment Volume",
+          data: [
+            95200, 107400, 118600, 126500, 112200, 95700, 84100, 78500, 71200,
+            93800, 108100, 128600,
+          ],
+        },
+      ],
+      type: "bar" as const,
     },
     {
-      name: "Gross Margin",
-      data: [14, 12, 15, 13, 16, 15, 17, 19, 18, 21, 20, 22],
+      title: "Monthly Sales (Rp)",
+      options: salesOptions,
+      series: [
+        {
+          name: "Monthly Sales",
+          data: [12, 13.4, 12.3, 16.8, 18.4, 15, 16.4, 18.8, 17.2, 20.1, 21.5, 24.8],
+        },
+      ],
+      type: "area" as const,
     },
   ];
+
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white px-5 pb-5 pt-5 dark:border-white/[0.12] dark:bg-[#2C3B4D] sm:px-6 sm:pt-6">
-      <div className="flex flex-col gap-5 mb-6 sm:flex-row sm:justify-between">
-        <div className="w-full">
-          <h3 className="text-lg font-semibold text-gray-800 dark:text-[#EEE9DF]">
-            Trading Performance
-          </h3>
-          <p className="mt-1 text-gray-500 text-theme-sm dark:text-[#C9C1B1]">
-            Static contracted volume and margin trend
-          </p>
-        </div>
-        <div className="flex items-center gap-3 sm:justify-end">
-          <ChartTab />
-          <div className="relative inline-flex items-center">
-            <CalenderIcon className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 lg:left-3 lg:top-1/2 lg:translate-x-0 lg:-translate-y-1/2 size-5 text-gray-500 dark:text-[#C9C1B1] pointer-events-none z-10" />
-            <input
-              ref={datePickerRef}
-              className="h-10 w-10 lg:w-40 lg:h-auto  lg:pl-10 lg:pr-3 lg:py-2 rounded-lg border border-gray-200 bg-white text-sm font-medium text-transparent lg:text-gray-700 outline-none dark:border-white/[0.12] dark:bg-[#1B2632] dark:lg:text-[#EEE9DF] cursor-pointer"
-              placeholder="Select date range"
-            />
+    <div className="grid grid-cols-1 gap-4 md:gap-6 xl:grid-cols-2">
+      {chartCards.map((chart) => (
+        <div
+          key={chart.title}
+          className="apc-dashboard-hover-card rounded-2xl border border-gray-200 bg-white px-5 pb-5 pt-5 shadow-theme-xs dark:border-white/[0.12] dark:bg-[#2C3B4D] sm:px-6 sm:pt-6"
+        >
+          <div className="mb-6">
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-[#EEE9DF]">
+              {chart.title}
+            </h3>
+          </div>
+
+          <div className="max-w-full overflow-x-auto custom-scrollbar">
+            <div className="min-w-[520px] xl:min-w-full">
+              <Chart
+                options={chart.options}
+                series={chart.series}
+                type={chart.type}
+                height={300}
+              />
+            </div>
           </div>
         </div>
-      </div>
-
-      <div className="max-w-full overflow-x-auto custom-scrollbar">
-        <div className="min-w-[1000px] xl:min-w-full">
-          <Chart options={options} series={series} type="area" height={310} />
-        </div>
-      </div>
+      ))}
     </div>
   );
 }

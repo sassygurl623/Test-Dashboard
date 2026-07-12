@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router";
+import { HashRouter as Router, Routes, Route } from "react-router";
 import SignIn from "./pages/AuthPages/SignIn";
 import SignUp from "./pages/AuthPages/SignUp";
 import NotFound from "./pages/OtherPage/NotFound";
@@ -19,6 +19,7 @@ import AppLayout from "./layout/AppLayout";
 import { ScrollToTop } from "./components/common/ScrollToTop";
 import Home from "./pages/Dashboard/Home";
 import CoalSection from "./pages/CoalSection";
+import FinanceDashboard from "./pages/FinanceDashboard";
 
 export default function App() {
   return (
@@ -30,24 +31,12 @@ export default function App() {
           <Route element={<AppLayout />}>
             <Route index path="/" element={<Home />} />
             <Route
-              path="/inventory"
-              element={<CoalSection section="inventory" />}
-            />
-            <Route
-              path="/sales-contract"
-              element={<CoalSection section="sales" />}
-            />
-            <Route
-              path="/shipment"
-              element={<CoalSection section="shipment" />}
+              path="/trading-operations"
+              element={<CoalSection section="trading-operations" />}
             />
             <Route
               path="/finance"
-              element={<CoalSection section="finance" />}
-            />
-            <Route
-              path="/reports"
-              element={<CoalSection section="reports" />}
+              element={<FinanceDashboard />}
             />
 
             {/* Others Page */}

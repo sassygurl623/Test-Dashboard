@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 import { Link } from "react-router";
 import { useSidebar } from "../context/SidebarContext";
@@ -23,29 +23,16 @@ const AppHeader: React.FC = () => {
     setApplicationMenuOpen(!isApplicationMenuOpen);
   };
 
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key === "k") {
-        event.preventDefault();
-        inputRef.current?.focus();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, []);
+  const handleRefresh = () => {
+    window.location.reload();
+  };
 
   return (
-    <header className="sticky top-0 flex w-full border-[#C9C1B1] bg-[#EEE9DF]/95 z-99999 dark:border-white/[0.12] dark:bg-[#111A24] lg:border-b">
-      <div className="flex flex-col items-center justify-between grow lg:flex-row lg:px-6">
-        <div className="flex items-center justify-between w-full gap-2 px-3 py-3 border-b border-[#C9C1B1] dark:border-white/[0.12] sm:gap-4 lg:justify-normal lg:border-b-0 lg:px-0 lg:py-4">
+    <header className="sticky top-0 z-99999 flex w-full border-[#C9C1B1] bg-[#EEE9DF]/95 dark:border-white/[0.12] dark:bg-[#111A24] lg:border-b">
+      <div className="flex grow flex-col items-center justify-between lg:flex-row lg:px-6">
+        <div className="flex w-full flex-wrap items-center justify-between gap-3 border-b border-[#C9C1B1] px-3 py-3 dark:border-white/[0.12] sm:gap-4 lg:flex-1 lg:justify-normal lg:border-b-0 lg:px-0 lg:py-4">
           <button
-            className="items-center justify-center w-10 h-10 text-[#1B2632] border-[#C9C1B1] rounded-lg z-99999 dark:border-white/[0.12] lg:flex dark:text-[#EEE9DF] lg:h-11 lg:w-11 lg:border"
+            className="z-99999 flex h-10 w-10 items-center justify-center rounded-lg border-[#C9C1B1] text-[#1B2632] dark:border-white/[0.12] dark:text-[#EEE9DF] lg:h-11 lg:w-11 lg:border"
             onClick={handleToggle}
             aria-label="Toggle Sidebar"
           >
@@ -80,7 +67,6 @@ const AppHeader: React.FC = () => {
                 />
               </svg>
             )}
-            {/* Cross Icon */}
           </button>
 
           <Link to="/" className="lg:hidden">
@@ -96,7 +82,8 @@ const AppHeader: React.FC = () => {
 
           <button
             onClick={toggleApplicationMenu}
-            className="flex items-center justify-center w-10 h-10 text-[#1B2632] rounded-lg z-99999 hover:bg-[#C9C1B1]/40 dark:text-[#EEE9DF] dark:hover:bg-[#2C3B4D] lg:hidden"
+            className="z-99999 flex h-10 w-10 items-center justify-center rounded-lg text-[#1B2632] hover:bg-[#C9C1B1]/40 dark:text-[#EEE9DF] dark:hover:bg-[#2C3B4D] lg:hidden"
+            aria-label="Toggle application menu"
           >
             <svg
               width="24"
@@ -114,54 +101,69 @@ const AppHeader: React.FC = () => {
             </svg>
           </button>
 
-          <div className="hidden lg:block">
-            <form>
-              <div className="relative">
-                <span className="absolute -translate-y-1/2 pointer-events-none left-4 top-1/2">
-                  <svg
-                    className="fill-[#2C3B4D] dark:fill-[#C9C1B1]"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      clipRule="evenodd"
-                      d="M3.04175 9.37363C3.04175 5.87693 5.87711 3.04199 9.37508 3.04199C12.8731 3.04199 15.7084 5.87693 15.7084 9.37363C15.7084 12.8703 12.8731 15.7053 9.37508 15.7053C5.87711 15.7053 3.04175 12.8703 3.04175 9.37363ZM9.37508 1.54199C5.04902 1.54199 1.54175 5.04817 1.54175 9.37363C1.54175 13.6991 5.04902 17.2053 9.37508 17.2053C11.2674 17.2053 13.003 16.5344 14.357 15.4176L17.177 18.238C17.4699 18.5309 17.9448 18.5309 18.2377 18.238C18.5306 17.9451 18.5306 17.4703 18.2377 17.1774L15.418 14.3573C16.5365 13.0033 17.2084 11.2669 17.2084 9.37363C17.2084 5.04817 13.7011 1.54199 9.37508 1.54199Z"
-                      fill=""
-                    />
-                  </svg>
-                </span>
-                <input
-                  ref={inputRef}
-                  type="text"
-                  placeholder="Search contracts, vessels, inventory..."
-                  className="h-11 w-full rounded-lg border border-[#C9C1B1] bg-white/70 py-2.5 pl-12 pr-14 text-sm text-[#1B2632] shadow-theme-xs placeholder:text-[#2C3B4D]/70 focus:border-[#FFB162] focus:outline-hidden focus:ring-3 focus:ring-[#FFB162]/20 dark:border-white/[0.12] dark:bg-[#1B2632] dark:text-[#EEE9DF] dark:placeholder:text-[#C9C1B1] dark:focus:border-[#FFB162] xl:w-[430px]"
+          <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto lg:ml-2">
+            <div className="min-w-[150px]">
+              <p className="text-xs font-medium text-[#2C3B4D]/75 dark:text-[#C9C1B1]">
+                Pembaruan terakhir
+              </p>
+              <p className="mt-0.5 text-base font-semibold text-[#1B2632] dark:text-[#EEE9DF] sm:text-lg">
+                11 Jul 2026, 17.23
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleRefresh}
+              className="inline-flex h-11 min-w-[172px] items-center justify-center gap-2 rounded-full bg-[#FFB162] px-6 text-sm font-semibold text-[#1B2632] shadow-theme-xs transition duration-200 ease-out hover:bg-[#f5a24d] hover:shadow-theme-md active:translate-y-px active:shadow-none focus:outline-hidden focus:ring-3 focus:ring-[#FFB162]/35 dark:bg-[#FFB162] dark:text-[#1B2632] dark:hover:bg-[#f5a24d]"
+            >
+              <svg
+                className="size-4"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M16.25 6.25V2.5H12.5"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
-
-                <button className="absolute right-2.5 top-1/2 inline-flex -translate-y-1/2 items-center gap-0.5 rounded-lg border border-[#C9C1B1] bg-[#EEE9DF] px-[7px] py-[4.5px] text-xs -tracking-[0.2px] text-[#2C3B4D] dark:border-white/[0.12] dark:bg-[#2C3B4D] dark:text-[#C9C1B1]">
-                  <span> ⌘ </span>
-                  <span> K </span>
-                </button>
-              </div>
-            </form>
+                <path
+                  d="M15.18 8.44A5.83 5.83 0 0 0 4.2 6.5"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M3.75 13.75v3.75H7.5"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M4.82 11.56A5.83 5.83 0 0 0 15.8 13.5"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              Muat ulang data
+            </button>
           </div>
         </div>
         <div
           className={`${
             isApplicationMenuOpen ? "flex" : "hidden"
-          } items-center justify-between w-full gap-4 px-5 py-4 lg:flex shadow-theme-md lg:justify-end lg:px-0 lg:shadow-none`}
+          } w-full items-center justify-between gap-4 px-5 py-4 shadow-theme-md lg:flex lg:w-auto lg:shrink-0 lg:justify-end lg:px-0 lg:shadow-none`}
         >
           <div className="flex items-center gap-2 2xsm:gap-3">
-            {/* <!-- Dark Mode Toggler --> */}
             <ThemeToggleButton />
-            {/* <!-- Dark Mode Toggler --> */}
             <NotificationDropdown />
-            {/* <!-- Notification Menu Area --> */}
           </div>
-          {/* <!-- User Area --> */}
           <UserDropdown />
         </div>
       </div>
